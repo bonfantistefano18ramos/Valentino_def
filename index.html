@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofi, ho una proposta...</title>
+    <style>
+        :root {
+            --bb-green: #1f4724;
+            --bb-light: #369457;
+            --romantic-pink: #ff4d6d;
+            --meth-blue: #00d4ff; /* Il blu iconico di Walt */
+        }
+
+        body {
+            margin: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 1s;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="%23ff4d6d" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        .intro-container { text-align: center; }
+        .element {
+            display: inline-block;
+            background-color: var(--bb-green);
+            border: 2px solid var(--bb-light);
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 3rem;
+        }
+        .name-text { font-size: 2.5rem; margin-bottom: 20px; }
+
+        .card {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.4); /* Glow blu meth */
+            z-index: 5;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: inherit;
+        }
+
+        #si { background-color: var(--romantic-pink); color: white; transition: 0.2s; }
+        #si:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--romantic-pink); }
+
+        #no { 
+            background-color: #6c757d; 
+            color: white; 
+            position: absolute; 
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+
+        #success { display: none; text-align: center; z-index: 10; }
+        .walter-gif { width: 100%; max-width: 400px; border-radius: 15px; margin-top: 20px; border: 3px solid var(--meth-blue); }
+
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            color: var(--romantic-pink);
+            pointer-events: none;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sigla" class="intro-container">
+        <div class="name-text"><span class="element">St</span>efi</div>
+        <div style="font-size: 1.5rem; margin: 10px 0; color: var(--bb-light);">&</div>
+        <div class="name-text"><span class="element">So</span>fi</div>
+    </div>
+
+    <div id="proposta" class="card">
+        <p id="typed-text" style="font-weight: bold; color: var(--bb-green); min-height: 40px;"></p>
+        <h1 style="color: var(--romantic-pink);">Vuoi essere la mia Valentina, Sofi?</h1>
+        <div id="area-bottoni" style="height: 200px; position: relative; margin-top: 30px; display: flex; justify-content: center; align-items: center;">
+            <button id="si" class="btn" onclick="celebrate()">SÌ!</button>
+            <button id="no" class="btn" onmouseover="flee()">NO</button>
+        </div>
+    </div>
+
+    <div id="success">
+        <h1 style="color: white; font-size: 3rem;">You're goddamn right.</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Bxd2Z4Z2R4Z2R4Z2R4Z2R4Z2R4Z2R4Z2R4Z2R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9iJmN0PWc/3oFzmkkwfOGlzZ0gxi/giphy.gif" class="walter-gif">
+    </div>
+
+    <script>
+        const noPhrases = ["No?", "Riprova!", "Sicura?", "99.1% purezza?", "Ops!", "Heisenberg dice no", "Mmmh..."];
+
+        setTimeout(() => {
+            document.getElementById('sigla').style.display = 'none';
+            document.body.style.backgroundColor = '#e6f7ff'; // Un leggero azzurro meth
+            document.getElementById('proposta').style.display = 'block';
+            startTyping("Analisi della chimica completata: Purezza del legame misurata al 99.1%. Qualità Heisenberg garantita.");
+        }, 4000);
+
+        function startTyping(text) {
+            let i = 0;
+            const target = document.getElementById('typed-text');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        function flee() {
+            const btnNo = document.getElementById('no');
+            const range = 150; 
+            const x = Math.random() * (range * 2) - range;
+            const y = Math.random() * (range * 2) - range;
+            
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+            
+            const randomPhrase = noPhrases[Math.floor(Math.random() * noPhrases.length)];
+            btnNo.innerText = randomPhrase;
+        }
+
+        function celebrate() {
+            document.getElementById('proposta').style.display = 'none';
+            document.body.style.backgroundColor = '#000';
+            document.getElementById('success').style.display = 'block';
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
